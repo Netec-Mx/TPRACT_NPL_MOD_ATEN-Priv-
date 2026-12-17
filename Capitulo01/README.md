@@ -32,10 +32,10 @@ Trabajarás en **Visual Studio Code**, en **Windows Server**. No instalas progra
 | Palabra | Significado en este taller |
 |---------|----------------------------|
 | Resumen que copia frases | Elige las oraciones más importantes y las deja tal cual. |
-| Resumen redactado | Escribe un texto nuevo, más corto. En este taller sale en inglés. |
+| Resumen redactado | Escribe un texto nuevo, más corto, con el modelo T5. En este taller sale en español, pero con fallas: puede perder letras con tilde o con ñ y cambiar algunas palabras. |
 | Confianza | Un número entre 0 y 1. Cerca de 1, el asistente está más seguro. Igual hay que revisar la respuesta en el documento. |
 | Mapa de atención | Una imagen. Los cuadros más oscuros son las palabras que el asistente relacionó para contestar. |
-| ROUGE | Un puntaje de parecido entre los dos resúmenes. Un número bajo es normal aquí, porque uno está en español y el otro en inglés. |
+| ROUGE | Un puntaje de parecido entre los dos resúmenes, de 0 a 1. Aquí suele quedar entre 0.3 y 0.4: los dos toman frases del mismo documento, pero no son iguales. |
 
 ## Antes de empezar
 
@@ -506,9 +506,9 @@ En `data\processed` deben estar `chunks_terminos.json`, `chunks_contrato.json` y
 Pedir dos resúmenes de cada documento:
 
 - Uno **copia** las tres frases que parecen más importantes.
-- El otro **redacta** un texto nuevo con el modelo T5. Ese modelo se entrenó sobre todo en inglés, así que el resumen sale en inglés. Es el resultado esperado.
+- El otro **redacta** un texto nuevo con el modelo T5. Ese modelo se entrenó sobre todo en inglés. Con estos documentos en español, el resumen sale en español, pero con fallas: suele repetir trozos del documento, a veces pierde letras con tilde o con ñ (por ejemplo `ARTCULO` en lugar de `ARTÍCULO`) y puede cambiar alguna palabra. Es el resultado esperado.
 
-Después se comparan con un puntaje llamado ROUGE. Un número bajo no significa que el resumen esté mal: están en idiomas distintos.
+Después se comparan con un puntaje llamado ROUGE. Un número medio, alrededor de 0.3 o 0.4, es normal: los dos resúmenes toman frases del mismo documento, pero eligen y escriben distinto.
 
 Crea el archivo `src\resumir.py` y pega este programa:
 
@@ -655,11 +655,11 @@ python src\resumir.py
 
 ### Qué debes ver
 
-Para cada documento, un resumen en español (frases del original) y un resumen en inglés. Al final, una tabla con tres filas: `terminos`, `contrato` y `reglamento`.
+Para cada documento, un resumen que copia frases del original y un resumen redactado por el modelo, los dos en español. Al final, una tabla con tres filas: `terminos`, `contrato` y `reglamento`.
 
 Abre `outputs\resultados_rouge.csv`. Debe tener una fila por documento.
 
-Lee el resumen en inglés y compáralo con el documento. Busca si menciona la tasa, la comisión o el plazo. Anota mentalmente si se entiende el sentido, aunque el idioma cambió.
+Lee el resumen redactado y compáralo con el documento. Busca si menciona la tasa, la comisión o el plazo, y si se perdió alguna letra, palabra o cifra. Anota mentalmente si se entiende el sentido.
 
 ---
 
@@ -1091,7 +1091,7 @@ def evaluar_todo():
         f"ROUGE-1 promedio: {promedio_rouge:.4f}",
         "",
         "QUE TENER EN CUENTA",
-        "1. El resumen redactado sale en inglés. El modelo se entrenó sobre todo con textos en inglés.",
+        "1. El resumen redactado puede perder letras con tilde o con ñ y cambiar palabras. El modelo se entrenó sobre todo con textos en inglés.",
         "2. El modelo de preguntas también se entrenó en inglés. Con cifras y términos claros suele acertar; con frases largas en español puede fallar.",
         "3. La búsqueda del trozo compara palabras, no el sentido completo de la pregunta.",
         "4. Si el dato queda partido entre dos trozos, el asistente puede no verlo.",
@@ -1133,7 +1133,7 @@ Sin cerrar la terminal, abre `outputs\informe.txt` en el panel izquierdo.
 
 Revisa:
 
-- Si el resumen en inglés conserva las cifras del documento.
+- Si el resumen redactado conserva las cifras del documento.
 - Cuántas respuestas tienen confianza mayor a 0.5.
 - Qué respuestas no coinciden con el documento. Esas no se deben usar.
 
@@ -1162,7 +1162,7 @@ Crea un archivo en la carpeta del proyecto (clic derecho en el espacio vacío de
 
 Responde con tus palabras:
 
-1. ¿El resumen en inglés dice lo mismo que el documento, o se pierde alguna cifra o condición?
+1. ¿El resumen redactado dice lo mismo que el documento, o se pierde alguna cifra, letra o condición?
 2. De las respuestas del informe, ¿cuáles coinciden con el documento y cuáles no?
 3. ¿Usarías este asistente con un contrato real del banco? Escribe qué tendría que mejorar antes de mostrarle una respuesta a un cliente.
 
