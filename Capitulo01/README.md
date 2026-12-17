@@ -51,7 +51,7 @@ Comprueba solo esto:
 python --version
 ```
 
-Debe aparecer `Python 3.10.12`.
+Debe aparecer `Python 3.11.9`.
 
 Si aparece un mensaje de que Python no se reconoce, o la versión es otra, detente y pide apoyo con el archivo [Prerrequisitos.md](Prerrequisitos.md).
 
@@ -117,6 +117,8 @@ New-Item -ItemType Directory -Force -Path "data\raw","data\processed","models","
 Si no sale texto en rojo, las carpetas quedaron creadas. En el panel izquierdo debes ver `data`, `models`, `outputs` y `src`.
 
 ### Descargar los modelos
+
+> **Importante: usa una conexión por cable.** En este paso se descargan los dos modelos, cerca de 2 GB en total. Por wifi (inalámbrica) la descarga puede tardar mucho o cortarse. Si puedes, conecta el equipo con cable de red (Ethernet) antes de ejecutar el programa.
 
 Crea el archivo `src\descargar_modelos.py` y pega este programa:
 
@@ -1179,7 +1181,7 @@ Con eso el taller está completo. Debes tener:
 
 | Lo que ves | Qué hacer |
 |------------|-----------|
-| Python no se reconoce, o no es 3.10.12 | El equipo no está preparado. Usa [Prerrequisitos.md](Prerrequisitos.md). No instales programas por tu cuenta durante el taller. |
+| Python no se reconoce, o no es 3.11.9 | El equipo no está preparado. Usa [Prerrequisitos.md](Prerrequisitos.md). No instales programas por tu cuenta durante el taller. |
 | La terminal no está en `AsistenteBancario` | Escribe `cd C:\Taller\AsistenteBancario` y repite la orden. |
 | Un mensaje dice que no existe un archivo | Revisa el nombre en la carpeta `src`. Debe coincidir exactamente con el del paso. Guarda con **Ctrl + S** antes de ejecutar. |
 | La terminal lleva varios minutos sin texto nuevo | Está trabajando. Espera. La primera carga de cada modelo es la más lenta. |
